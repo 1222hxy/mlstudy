@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Local environment / IDE paths
+.vscode/
+UV Prompt (pwsh).cmd
+
+# OS
+.DS_Store
+Thumbs.db
