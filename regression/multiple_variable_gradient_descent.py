@@ -55,7 +55,8 @@ def predict(x, w, b):
     """
     # TODO: 用 np.dot 一行实现向量化预测, 然后删掉下面的 raise 语句
     # 提示: p = np.dot(x, w) + b
-    raise NotImplementedError("请先完成练习 1: predict")
+    p = np.dot(x,w) + b
+    return p
 
 
 # ============================================================================
@@ -85,7 +86,16 @@ def compute_cost(X, y, w, b):
     #      f_wb_i = np.dot(X[i], w) + b   (也可以直接调用上面写的 predict(X[i], w, b))
     #      cost += (f_wb_i - y[i]) ** 2
     # 3. cost = cost / (2 * m), 返回 cost
-    raise NotImplementedError("请先完成练习 2: compute_cost")
+    
+    m = X.shape[0]
+    cost = 0.0
+
+    for i in range(m):
+        f_wb_i = predict(X[i],w,b)
+        cost += (f_wb_i - y[i]) ** 2
+
+    cost = (1 / (2 * m)) * cost
+    return cost
 
 
 # ============================================================================
@@ -124,7 +134,19 @@ def compute_gradient(X, y, w, b):
     #      dj_db += err
     # 4. 循环结束后 dj_dw = dj_dw / m, dj_db = dj_db / m
     # 5. return dj_dw, dj_db   (注意顺序: 先 dj_dw, 后 dj_db!)
-    raise NotImplementedError("请先完成练习 3: compute_gradient")
+    m, n = X.shape
+
+    dj_dw = np.zeros((n,))
+    dj_db = 0.0
+
+    for i in range(m):
+        err = predict(X[i],w,b) - y[i]
+        dj_dw += err * X[i]
+        dj_db += err
+
+    dj_dw = dj_dw / m
+    dj_db = dj_db / m
+    return dj_dw, dj_db
 
 
 # ============================================================================
@@ -167,7 +189,24 @@ def gradient_descent(X, y, w_in, b_in, alpha, num_iters, cost_function, gradient
     #      (d) if i % math.ceil(num_iters / 10) == 0:
     #              print(f"Iteration {i:4d}: Cost {J_history[-1]:8.2f}")
     # 4. return w, b, J_history
-    raise NotImplementedError("请先完成练习 4: gradient_descent")
+    J_history = []
+    w = copy.deepcopy(w_in)
+    b = b_in
+
+    for i in range(num_iters):
+        dj_dw, dj_db = gradient_function(X, y, w, b)
+        w = w - alpha * dj_dw
+        b = b - alpha * dj_db
+        if i < 100000:
+            J_history.append(cost_function(X, y, w, b))
+        if i % math.ceil(num_iters / 10) == 0:
+            print(f"Iteration {i:4d}: Cost {J_history[-1]:8.2f}")
+
+    
+    return w, b, J_history
+
+
+
 
 
 # ============================================================================
